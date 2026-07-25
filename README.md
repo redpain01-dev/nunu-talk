@@ -114,7 +114,7 @@ node server.mjs
 
 ## 공개 베타 빌드
 
-현재 Sites 공개 베타는 AI 키가 없는 Story Mode 정적 빌드입니다. 기존 앱 파일을 `dist/`로 모아 배포하며, `/api/health`와 `/api/ai/status`는 Story Mode 상태를 반환합니다. 동적 AI 라우트는 Next.js 16과 OpenNext용 소스로 함께 유지합니다.
+현재 Sites 공개 베타는 AI 키가 없는 Story Mode Workers 빌드입니다. 기존 앱 파일은 `dist/client/`, 경량 상태 API와 정적 자산 라우터는 `dist/server/index.js`로 생성됩니다. `/api/health`와 `/api/ai/status`는 Story Mode 상태를 반환합니다. 동적 AI 라우트는 Next.js 16과 OpenNext용 소스로 함께 유지합니다.
 
 ```powershell
 pnpm install
