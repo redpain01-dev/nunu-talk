@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NUNU Talk">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8d7af1"/>
+      <stop offset="1" stop-color="#513bc4"/>
+    </linearGradient>
+    <linearGradient id="nubi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb170"/>
+      <stop offset="1" stop-color="#f27c72"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#background)"/>
+  <circle cx="108" cy="106" r="17" fill="#ffe166"/>
+  <circle cx="410" cy="142" r="10" fill="#81dec6"/>
+  <path d="M111 362c39-53 77-72 114-57 22 9 42 7 62-7 40-28 84-7 114 64z" fill="#47b795" opacity=".9"/>
+  <path d="M176 211c-14-43 13-78 55-68l27 7 25-8c43-10 69 26 54 69 25 23 31 61 13 91-21 35-64 49-96 31-33 18-76 4-97-31-18-30-11-68 19-91z" fill="url(#nubi)"/>
+  <path d="M180 199c-35-3-50-31-37-57 30 2 52 15 62 40zM332 199c35-3 50-31 37-57-30 2-52 15-62 40z" fill="#f58a73"/>
+  <circle cx="224" cy="239" r="13" fill="#47324f"/>
+  <circle cx="288" cy="239" r="13" fill="#47324f"/>
+  <path d="M228 279c18 18 38 18 56 0" fill="none" stroke="#6d3d4b" stroke-width="12" stroke-linecap="round"/>
+  <path d="m256 318 11 22 24 4-18 17 4 24-21-11-21 11 4-24-18-17 24-4z" fill="#ffe166"/>
+  <text x="256" y="441" fill="#fff" font-family="Arial,sans-serif" font-size="48" font-weight="900" text-anchor="middle" letter-spacing="5">NUNU</text>
+</svg>

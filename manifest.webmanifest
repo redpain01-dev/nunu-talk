@@ -1,0 +1,60 @@
+{
+  "name": "NUNU Talk — English Adventures",
+  "short_name": "NUNU Talk",
+  "description": "Animated English conversation stories and two-player games for young learners.",
+  "lang": "en",
+  "id": "/?source=pwa",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "prefer_related_applications": false,
+  "orientation": "any",
+  "background_color": "#f5fbff",
+  "theme_color": "#6655df",
+  "icons": [
+    {
+      "src": "/icons/nunu-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/nunu-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/nunu-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Talk to NUBI",
+      "short_name": "NUBI Talk",
+      "url": "/?view=chat",
+      "icons": [
+        {
+          "src": "/icons/nunu-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Parent Center",
+      "short_name": "Parent",
+      "url": "/?view=parent",
+      "icons": [
+        {
+          "src": "/icons/nunu-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6655df" />
+    <meta name="description" content="NUNU Talk — animated English conversation adventures and two-player speaking games for young learners." />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:title" content="NUNU Talk — Speak Your Adventure" />
+    <meta property="og:description" content="Story quests, co-op games, and guardian-guided English conversation practice." />
+    <meta property="og:type" content="website" />
+    <title>NUNU Talk — Speak Your Adventure</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/nunu-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/nunu-icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-dots" aria-hidden="true"></div>
+
+    <div id="setupOverlay" class="setup-overlay" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+      <div class="setup-sky" aria-hidden="true"><i></i><i></i><i></i><span>★</span><span>✦</span></div>
+      <div class="setup-card">
+        <div class="setup-brand"><span class="logo-face">••</span><strong>NUNU <b>TALK</b></strong></div>
+        <span class="setup-kicker">CHOOSE YOUR ADVENTURE</span>
+        <h1 id="setupTitle">Who's playing today?</h1>
+        <p class="setup-lead">Pick a name and a play mode. A different adventure starts every time.</p>
+        <button id="openKoreanHelp" class="korean-help-link" type="button">처음이신가요? 한글 사용법 보기 →</button>
+
+        <section class="setup-block" aria-labelledby="playerHeading">
+          <div class="setup-label"><span>1</span><strong id="playerHeading">Choose a player</strong></div>
+          <div id="profileChips" class="profile-chips"></div>
+          <form id="addProfileForm" class="quick-add">
+            <label class="sr-only" for="newProfileName">Add a friend's name</label>
+            <input id="newProfileName" maxlength="16" autocomplete="off" placeholder="Add a friend's name" />
+            <button type="submit">＋</button>
+          </form>
+        </section>
+
+        <section class="setup-block" aria-labelledby="modeHeading">
+          <div class="setup-label"><span>2</span><strong id="modeHeading">Choose a play mode</strong></div>
+          <div class="mode-grid">
+            <button class="mode-card advanced" data-mode="advanced" type="button">
+              <span class="mode-art"><i class="crown">♛</i><b>Y</b></span>
+              <span class="mode-copy"><small>UPPER LEVEL</small><strong>YEONU Mode</strong><em>Longer answers · Why & how</em></span>
+              <span class="mode-check">✓</span>
+            </button>
+            <button class="mode-card beginner" data-mode="beginner" type="button">
+              <span class="mode-art"><i class="spark">✦</i><b>J</b></span>
+              <span class="mode-copy"><small>STARTER LEVEL</small><strong>JUNU Mode</strong><em>Short phrases · Helpful choices</em></span>
+              <span class="mode-check">✓</span>
+            </button>
+            <button class="mode-card coop" data-mode="coop" type="button">
+              <span class="mode-art duo"><b>Y</b><b>J</b></span>
+              <span class="mode-copy"><small>PASS & PLAY</small><strong>Brothers Mode</strong><em>Take turns · Solve it together</em></span>
+              <span class="mode-check">✓</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="partnerBlock" class="partner-block" hidden>
+          <div class="setup-label"><span>3</span><strong>Choose a teammate</strong></div>
+          <div id="partnerChips" class="profile-chips compact"></div>
+        </section>
+
+        <button id="enterApp" class="enter-button" type="button" disabled>
+          <span>Start Adventure</span><i>→</i>
+        </button>
+        <small class="setup-note">Names stay on this device. Mode can be changed anytime.</small>
+      </div>
+      <div class="setup-nubi" aria-hidden="true"><span class="nubi-ear left"></span><span class="nubi-ear right"></span><span class="nubi-eyes">••</span><b>★</b></div>
+    </div>
+
+    <div id="appShell" class="app-shell" aria-hidden="true">
+      <header class="topbar">
+        <a href="#top" class="brand" aria-label="NUNU Talk home"><span class="logo-face">••</span><strong>NUNU <b>TALK</b></strong></a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <button class="nav-button active" data-target="top" type="button"><span>⌂</span>Home</button>
+          <button class="nav-button" data-target="adventures" type="button"><span>◇</span>Adventures</button>
+          <button class="nav-button" data-target="rewards" type="button"><span>☆</span>Rewards</button>
+        </nav>
+        <div class="header-actions">
+          <button id="openParentCenter" class="icon-button parent-center-button" type="button" aria-label="Open parent center">▣</button>
+          <button id="soundToggle" class="icon-button on" type="button" aria-label="Turn sound off" aria-pressed="true">♪</button>
+          <button id="switchPlayer" class="player-pill" type="button" aria-label="Switch player or mode">
+            <span id="headerAvatar" class="mini-avatar">Y</span>
+            <span><strong id="headerPlayer">YEONU</strong><small id="headerMode">YEONU Mode</small></span>
+            <i>⌄</i>
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy">
+            <div id="modeBadge" class="mode-badge">♛ YEONU MODE · UPPER LEVEL</div>
+            <h2>Speak up.<br /><em>Change the story.</em></h2>
+            <p id="heroDescription">Think deeper, explain your ideas, and lead NUBI through today's mystery.</p>
+            <div class="hero-actions">
+              <button id="playRecommended" class="primary-cta" type="button"><span>▶</span>Play Today's Quest</button>
+              <button id="talkToNubi" class="ghost-cta" type="button"><span class="voice-dot"></span>Talk to NUBI</button>
+            </div>
+            <div class="player-stats">
+              <div><span class="stat-glyph flame">✦</span><strong id="streakStat">4</strong><small>day streak</small></div>
+              <div><span class="stat-glyph gem">◆</span><strong id="gemStat">24</strong><small>gems</small></div>
+              <div><span class="stat-glyph bolt">ϟ</span><strong id="xpStat">180</strong><small>talk XP</small></div>
+            </div>
+          </div>
+
+          <div class="hero-scene" aria-label="Animated NUBI adventure preview">
+            <div class="scene-sun"></div><div class="scene-cloud one"></div><div class="scene-cloud two"></div>
+            <div class="airship"><span></span><i></i><b>N</b></div>
+            <div class="sky-whale"><i></i><b></b></div>
+            <div class="floating-rock"><span></span><i></i></div>
+            <div class="hero-nubi"><span class="nubi-ear left"></span><span class="nubi-ear right"></span><span class="nubi-eyes">••</span><b>★</b></div>
+            <div class="ai-callout"><small>NUBI · AI GUIDE</small><strong id="heroNubiLine">“I found a strange clue. What do you think it means?”</strong><button data-speak-target="heroNubiLine" type="button">▶</button></div>
+            <div class="quest-label"><small>TODAY'S QUEST</small><strong>Sky Whale Rescue</strong><span>Conversation mystery</span></div>
+          </div>
+        </section>
+
+        <section class="xp-strip" aria-label="Level progress">
+          <div><span class="level-orb">4</span><p><small>CURRENT LEVEL</small><strong>Brave Storyteller</strong></p></div>
+          <div class="xp-progress"><span id="xpProgress" style="width:62%"></span></div>
+          <strong id="nextLevelCopy">180 / 300 XP</strong>
+          <div class="next-reward"><span>Next</span><i>🎒</i><small>Explorer Pack</small></div>
+        </section>
+
+        <section id="adventures" class="content-section adventure-section">
+          <div id="soloCatalog">
+            <div class="section-heading">
+              <div><span class="section-kicker">A NEW STORY FOR EVERY MOOD</span><h2>Choose an adventure</h2><p>Every quest now includes its own mini-game challenge.</p></div>
+              <div class="catalog-controls"><button class="filter-button active" data-filter="all" type="button">All</button><button class="filter-button" data-filter="mystery" type="button">Mystery</button><button class="filter-button" data-filter="funny" type="button">Funny</button><button class="filter-button" data-filter="team" type="button">Teamwork</button></div>
+            </div>
+            <div id="storyGrid" class="story-grid"></div>
+          </div>
+          <div id="coopArcade" class="coop-arcade" hidden>
+            <div class="section-heading"><div><span class="section-kicker">TWO PLAYERS · ENGLISH ONLY</span><h2>Co-op Talk Arcade</h2><p>These are special two-player games—not shared versions of solo stories.</p></div><div class="coop-rule"><span>① Pass</span><span>② Speak</span><span>③ Listen</span><span>④ Win together</span></div></div>
+            <div id="coopGameGrid" class="coop-game-grid"></div>
+          </div>
+        </section>
+
+        <section id="dailySection" class="daily-section">
+          <div class="daily-copy"><span class="section-kicker">2-MINUTE DAILY TALK</span><h2>Pick a side. Tell us why.</h2><p>NUBI will ask a follow-up question after your answer.</p><div class="daily-streak"><span>MON ✓</span><span>TUE ✓</span><span>WED ✓</span><span class="today">TODAY</span><span>FRI</span></div></div>
+          <div class="daily-game">
+            <div class="versus-choice"><button data-daily="A dragon would make the better pet because it could fly." type="button"><span>🐉</span><strong>A dragon pet</strong></button><b>OR</b><button data-daily="A tiny dinosaur would make the better pet because it would be funny." type="button"><span>🦕</span><strong>A tiny dinosaur</strong></button></div>
+            <p id="dailyPrompt">Which would make a better pet? Give one reason.</p>
+          </div>
+        </section>
+
+        <section id="rewards" class="content-section reward-section">
+          <div class="section-heading"><div><span class="section-kicker">YOUR ADVENTURE SHELF</span><h2>Rewards & discoveries</h2></div><button class="text-link" type="button">See collection →</button></div>
+          <div class="reward-grid">
+            <article><span class="reward-icon">🧭</span><small>BADGE</small><strong>Curious Questioner</strong><p>Ask 10 complete questions</p><div class="mini-progress"><i style="width:80%"></i></div></article>
+            <article class="unlocked"><span class="reward-icon">🐋</span><small>STICKER</small><strong>Cloudy the Whale</strong><p>Complete Sky Whale Rescue</p><b>NEW</b></article>
+            <article><span class="reward-icon">🎩</span><small>NUBI ITEM</small><strong>Mystery Hat</strong><p>Earn 30 adventure stars</p><div class="mini-progress"><i id="starRewardProgress" style="width:34%"></i></div></article>
+            <article class="mystery-reward"><span class="reward-icon">?</span><small>SECRET</small><strong>Keep talking!</strong><p>One more quest to reveal</p></article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="public-footer">
+        <div><strong>NUNU TALK</strong><span>Public beta · No ads or tracking</span></div>
+        <nav aria-label="Parent and privacy information"><a href="parents.html">Parent Guide</a><a href="privacy.html">Privacy & Safety</a></nav>
+      </footer>
+
+      <nav class="mobile-nav" aria-label="Mobile navigation"><button data-target="top" type="button"><span>⌂</span>Home</button><button data-target="adventures" type="button"><span>◇</span>Quests</button><button data-target="rewards" type="button"><span>☆</span>Rewards</button><button id="mobileProfile" type="button"><span>☺</span>Player</button></nav>
+    </div>
+
+    <section id="questView" class="quest-view" hidden aria-live="polite">
+      <header class="quest-header">
+        <button id="exitQuest" class="quest-exit" type="button" aria-label="Exit quest">×</button>
+        <div class="quest-progress"><span id="questProgress"></span></div>
+        <div class="quest-score"><span>★ <b id="questStars">0</b></span><span>◆ <b id="questGems">0</b></span><span class="combo" id="comboBadge">x1</span></div>
+        <button id="tutorButton" class="tutor-button" type="button"><span>♡</span>Tutoring</button>
+      </header>
+
+      <div class="quest-layout">
+        <section id="questScene" class="quest-scene theme-sky">
+          <div class="scene-layer back"><i></i><i></i><i></i></div>
+          <div id="sceneEmoji" class="scene-emoji">🐋</div>
+          <div class="scene-nubi"><span class="nubi-ear left"></span><span class="nubi-ear right"></span><span class="nubi-eyes">••</span><b>★</b></div>
+          <div class="scene-ground"></div>
+          <div class="speaker-turn"><small>NOW SPEAKING</small><strong id="currentSpeaker">YEONU</strong></div>
+          <div id="rewardBurst" class="reward-burst" aria-hidden="true"><i>★</i><i>✦</i><i>◆</i><i>★</i></div>
+        </section>
+
+        <section class="conversation-panel">
+          <div class="quest-titlebar"><span id="questWorld">CLOUDY COVE</span><h1 id="questTitle">Sky Whale Rescue</h1><small id="questStepLabel">SCENE 1 OF 3</small></div>
+          <article id="aiBubble" class="ai-bubble">
+            <div class="ai-avatar"><span>••</span><i></i></div>
+            <div><small>NUBI · AI GUIDE <i id="aiStatus">SPEAKING</i></small><p id="aiLine">A sky whale has lost its map. Let's ask what happened.</p></div>
+            <button id="replayAi" type="button" aria-label="Replay NUBI">▶</button>
+          </article>
+
+          <div class="turn-panel">
+            <span class="your-turn">YOUR TURN</span>
+            <h2 id="turnTask">Ask the whale what happened.</h2>
+            <div id="modelLine" class="model-line"><small>TRY A FULL SENTENCE</small><strong>“Could you tell me what happened?”</strong><button id="hearModel" type="button">♪</button></div>
+            <div id="choiceArea" class="choice-area" hidden></div>
+            <div id="storyGameArea" class="story-game-area" hidden></div>
+            <div id="speechArea" class="speech-area">
+              <button id="micButton" class="mic-button" type="button"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm-6-3a6 6 0 0 0 12 0M12 18v3M9 21h6"/></svg></button>
+              <strong id="micLabel">Tap and speak</strong><small id="micHelp">NUBI is ready to listen.</small>
+            </div>
+            <div id="heardLine" class="heard-line" hidden></div>
+            <div id="quickReplies" class="quick-replies"></div>
+            <button id="continueQuest" class="continue-quest" type="button" hidden>Continue <span>→</span></button>
+          </div>
+        </section>
+      </div>
+
+      <aside id="tutorDrawer" class="tutor-drawer" aria-hidden="true">
+        <header><div><span>♡ GROWN-UP GUIDE</span><h2>Tutoring mode</h2></div><button id="closeTutor" type="button">×</button></header>
+        <div class="tutor-goal"><small>CONVERSATION GOAL</small><strong id="tutorGoal">Ask for more information</strong></div>
+        <ol><li><span>1</span><div><strong>Wait first</strong><p>Give your child 5 quiet seconds to think.</p></div></li><li><span>2</span><div><strong>Model, don't correct</strong><p id="tutorModel">Say: “Could you tell me what happened?”</p></div></li><li><span>3</span><div><strong>Make it personal</strong><p>Ask: “What would you do?”</p></div></li></ol>
+        <div class="tutor-actions"><button id="playTutorModel" type="button">▶ Hear model</button><button id="simplifyLine" type="button">Make it easier</button></div>
+        <small class="tutor-note">Close this guide and let the child answer in their own way.</small>
+      </aside>
+    </section>
+
+    <section id="coopView" class="coop-view" hidden aria-live="polite">
+      <header class="coop-header"><button id="exitCoop" type="button">×</button><div><small>CO-OP TALK ARCADE</small><strong id="coopGameTitle">Secret Picture</strong></div><div class="team-score">TEAM SCORE <b id="teamScore">0</b></div></header>
+      <div class="coop-playfield">
+        <section class="coop-stage">
+          <div class="coop-avatars"><span><i id="coopAvatarA">Y</i><b id="coopNameA">YEONU</b></span><em>＋</em><span><i id="coopAvatarB">J</i><b id="coopNameB">JUNU</b></span></div>
+          <div id="coopVisual" class="coop-visual">🎁</div>
+          <div class="english-only">ENGLISH POWER <span id="englishPower">●●●○○</span></div>
+        </section>
+        <section class="coop-control">
+          <div class="coop-round"><span id="coopRoundLabel">ROUND 1 OF 4</span><div><i id="coopRoundProgress"></i></div></div>
+          <article class="coop-ai"><span class="ai-avatar"><span>••</span><i></i></span><div><small>NUBI · TEAM REFEREE</small><p id="coopAiLine">Describe the secret picture without saying its name.</p></div><button id="replayCoopAi" type="button">▶</button></article>
+          <div class="coop-turn-card"><span>PLAYER TURN</span><h2 id="coopTask">Give three clues in English.</h2><div id="coopSecret" class="coop-secret" hidden></div><div id="coopModel" class="coop-model">Try: “It is big, green, and it can fly.”</div><div id="coopChoices" class="coop-choices" hidden></div><button id="coopMic" class="coop-mic" type="button">● Speak now</button><button id="coopUseModel" class="coop-model-button" type="button">Use model line</button><button id="coopContinue" class="coop-continue" type="button" hidden>Next turn →</button></div>
+        </section>
+      </div>
+      <div id="passScreen" class="pass-screen"><div><span>PASS THE DEVICE TO</span><strong id="passPlayer">YEONU</strong><p id="passMessage">Only this player should look at the next screen.</p><button id="playerReady" type="button">I’m ready! →</button></div></div>
+    </section>
+
+    <dialog id="koreanHelpDialog" class="korean-help-dialog">
+      <button id="closeKoreanHelp" class="help-close" type="button" aria-label="닫기">×</button>
+      <span class="help-kicker">NUNU TALK 사용법</span><h2>아이와 이렇게 시작해 보세요</h2>
+      <ol><li><span>1</span><div><strong>아이 이름 선택</strong><p>YEONU, JUNU 또는 새 이름을 추가합니다. 이름과 난이도는 서로 별개입니다.</p></div></li><li><span>2</span><div><strong>모드 선택</strong><p>상급 YEONU, 초급 JUNU, 별도 2인용 Brothers 모드 중 하나를 선택합니다.</p></div></li><li><span>3</span><div><strong>마이크를 누르고 영어로 말하기</strong><p>정확한 발음보다 문장으로 시도하는 것이 중요합니다. 어려우면 예시 문장을 눌러도 됩니다.</p></div></li><li><span>4</span><div><strong>보호자가 필요할 때 Tutoring</strong><p>퀘스트 오른쪽 위의 하트 버튼을 누르면 현재 장면의 도움말을 볼 수 있습니다.</p></div></li></ol>
+      <div class="help-note"><strong>Brothers Mode</strong><p>두 아이가 화면을 번갈아 보며 영어로 설명하고, 듣고, 맞히는 독립적인 협동 게임입니다.</p></div>
+      <button id="openParentFromHelp" class="help-parent-link" type="button">보호자 센터 열기 →</button>
+      <button id="gotKoreanHelp" type="button">확인했어요</button>
+    </dialog>
+
+    <dialog id="chatDialog" class="chat-dialog">
+      <div class="chat-head"><div class="ai-avatar"><span>••</span><i></i></div><div><small>NUBI · <b id="chatAiStatus" class="ai-mode-badge">STORY MODE</b></small><h2>Quick conversation</h2></div><button id="closeChat" type="button">×</button></div>
+      <div id="chatMessages" class="chat-messages"><p class="nubi-message">Hi! Tell me one fun thing that happened today.</p></div>
+      <div class="chat-actions"><button id="chatMic" type="button">● Speak</button><button class="chat-suggestion" data-chat="I played with my friends today." type="button">I played with my friends.</button><button class="chat-suggestion" data-chat="I learned something new today." type="button">I learned something new.</button></div>
+      <small id="chatPrivacyNote">Practice conversation · No messages are saved</small>
+    </dialog>
+
+    <dialog id="parentCenterDialog" class="parent-center-dialog">
+      <header><div><span>GROWN-UP CENTER</span><h2>보호자 학습 리포트</h2><p>이 기기에만 저장된 학습 기록입니다.</p></div><button id="closeParentCenter" type="button" aria-label="닫기">×</button></header>
+      <div id="parentLearnerTabs" class="parent-learner-tabs"></div>
+      <section class="parent-summary" aria-label="학습 요약">
+        <article><span>🎙️</span><strong id="reportSpeaking">0</strong><small>영어 말하기</small></article>
+        <article><span>📖</span><strong id="reportStories">0</strong><small>완료 스토리</small></article>
+        <article><span>🎮</span><strong id="reportGames">0</strong><small>미니게임</small></article>
+        <article><span>🤝</span><strong id="reportCoop">0</strong><small>협동 게임</small></article>
+      </section>
+      <section class="parent-report-grid">
+        <article class="weekly-report-card"><div><span>최근 7일</span><strong id="reportWeekSessions">0일 학습</strong></div><div id="weeklyChart" class="weekly-chart"></div></article>
+        <article class="learning-note-card"><span>잘하고 있어요</span><strong id="reportStrength">첫 모험을 시작해 보세요</strong><p id="reportRecommendation">짧은 이야기부터 함께 시작하면 좋아요.</p></article>
+      </section>
+      <section class="parent-settings">
+        <div><span>AI 대화</span><strong id="parentAiStatus">스토리 모드</strong><p>보호자 동의 여부와 실제 AI 사용 상태를 관리합니다.</p></div>
+        <button id="manageAiConsent" type="button">동의 검토</button>
+      </section>
+      <section class="parent-settings">
+        <div><span>앱 설치</span><strong>홈 화면에서 바로 시작</strong><p>모바일·태블릿·PC에 NUNU Talk를 설치할 수 있습니다.</p></div>
+        <button id="installAppButton" type="button" disabled>설치 준비 중</button>
+      </section>
+      <footer><button id="resetLearnerReport" class="danger-soft" type="button">선택한 아이의 리포트 초기화</button><small>이름과 전체 앱은 삭제되지 않습니다.</small></footer>
+    </dialog>
+
+    <dialog id="guardianConsentDialog" class="guardian-consent-dialog">
+      <button id="closeGuardianConsent" class="help-close" type="button" aria-label="닫기">×</button>
+      <span class="help-kicker">보호자 확인</span>
+      <h2>NUBI AI 대화를 사용하시겠어요?</h2>
+      <p>아이의 영어 발화가 답변 생성을 위해 OpenAI API로 전송됩니다. 대화는 이 앱의 서버에 저장하지 않으며, 이름·학교·주소·연락처 등 개인정보를 말하지 않도록 지도해 주세요.</p>
+      <div class="guardian-safety-list">
+        <span>✓ 짧고 연령에 맞는 영어 답변</span>
+        <span>✓ 입력과 출력의 안전 검사</span>
+        <span>✓ API 키는 서버에서만 보관</span>
+      </div>
+      <label class="guardian-check"><input id="guardianConsentCheck" type="checkbox"> <span>보호자로서 위 내용을 확인했으며 AI 대화 사용에 동의합니다.</span></label>
+      <div class="guardian-actions"><button id="enableAiConversation" type="button" disabled>AI 대화 시작</button><button id="keepStoryConversation" type="button">스토리 모드 사용</button></div>
+      <small>동의 여부는 이 브라우저에만 저장되며 언제든 브라우저 데이터에서 삭제할 수 있습니다.</small>
+    </dialog>
+
+    <dialog id="completeDialog" class="complete-dialog">
+      <div class="complete-rays"></div><span class="complete-trophy">🏆</span><small>QUEST COMPLETE</small><h2 id="completeTitle">Amazing teamwork!</h2><p id="completeCopy">You asked questions and shared great ideas.</p><div class="complete-rewards"><span>★★★<small>3 stars</small></span><span>◆◆<small>2 gems</small></span><span>+50<small>talk XP</small></span></div><button id="finishQuest" type="button">Collect & continue</button>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

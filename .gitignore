@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.dev.vars
+.next/
+.open-next/
+.pnpm-store/
+.wrangler/
+.wrangler-config/
+node_modules/
+public/
+*.log
+*.tgz
+*.tar
+playwright-report/
+test-results/
