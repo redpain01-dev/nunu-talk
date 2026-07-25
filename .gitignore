@@ -2,6 +2,8 @@
 .env.*
 !.env.example
 .dev.vars
+.dist/
+dist/
 .next/
 .open-next/
 .pnpm-store/

@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "node server.mjs",
     "dev:next": "node scripts/sync-public.mjs && next dev",
-    "prebuild": "node scripts/sync-public.mjs",
-    "build": "next build",
-    "build:worker": "opennextjs-cloudflare build",
+    "build": "node scripts/build-static.mjs",
+    "build:next": "node scripts/sync-public.mjs && next build",
+    "build:worker": "pnpm run build:next && opennextjs-cloudflare build --skipNextBuild",
     "preview:worker": "opennextjs-cloudflare preview",
     "test:smoke": "node tests/smoke.cjs"
   },

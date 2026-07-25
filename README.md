@@ -114,19 +114,20 @@ node server.mjs
 
 ## 공개 베타 빌드
 
-공개 배포는 Next.js 16과 OpenNext Cloudflare 어댑터를 사용합니다. 기존 정적 앱 파일은 원본으로 유지하고 빌드 직전에 `public/`로 동기화됩니다.
+현재 Sites 공개 베타는 AI 키가 없는 Story Mode 정적 빌드입니다. 기존 앱 파일을 `dist/`로 모아 배포하며, `/api/health`와 `/api/ai/status`는 Story Mode 상태를 반환합니다. 동적 AI 라우트는 Next.js 16과 OpenNext용 소스로 함께 유지합니다.
 
 ```powershell
 pnpm install
 pnpm run build
+pnpm run build:next
 pnpm run build:worker
 ```
 
 - `/` → 기존 `index.html`
 - `/api/health` → 서비스 및 AI 준비 상태
 - `/api/ai/status` → AI 사용 가능 여부
-- `/api/ai/turn` → 보호자 동의 헤더가 필요한 AI 대화
+- `/api/ai/turn` → 동적 서버 배포에서 보호자 동의 헤더가 필요한 AI 대화
 - `/parents.html` → 보호자 사용 안내
 - `/privacy.html` → 공개 베타 개인정보·안전 안내
 
-운영 환경에 API 키가 없거나 `NUNU_AI_ENABLED=false`이면 모든 학습 기능은 안전한 Story Mode로 작동합니다. 운영 비밀값은 `.env`나 Git에 저장하지 않고 호스팅 환경 변수로만 설정합니다.
+운영 환경에 API 키가 없거나 `NUNU_AI_ENABLED=false`이면 모든 학습 기능은 안전한 Story Mode로 작동합니다. 실제 AI 대화는 OpenNext 동적 런타임 검증과 아동용 운영 동의 절차를 마친 뒤 활성화합니다. 운영 비밀값은 `.env`나 Git에 저장하지 않고 호스팅 환경 변수로만 설정합니다.
