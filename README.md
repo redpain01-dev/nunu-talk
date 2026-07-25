@@ -131,3 +131,9 @@ pnpm run build:worker
 - `/privacy.html` → 공개 베타 개인정보·안전 안내
 
 운영 환경에 API 키가 없거나 `NUNU_AI_ENABLED=false`이면 모든 학습 기능은 안전한 Story Mode로 작동합니다. 실제 AI 대화는 OpenNext 동적 런타임 검증과 아동용 운영 동의 절차를 마친 뒤 활성화합니다. 운영 비밀값은 `.env`나 Git에 저장하지 않고 호스팅 환경 변수로만 설정합니다.
+
+## GitHub Pages
+
+공개 테스트 주소는 `https://redpain01-dev.github.io/nunu-talk/`입니다. `main` 브랜치에 변경사항이 반영되면 `.github/workflows/pages.yml`이 `dist/client/`을 자동 배포합니다.
+
+GitHub Pages는 정적 호스팅이므로 현재는 Story Mode로 작동합니다. 실제 AI 대화는 별도의 안전한 서버 API를 연결한 뒤 활성화합니다.
