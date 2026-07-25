@@ -1,6 +1,8 @@
 const { chromium } = require('playwright');
 
 const baseUrl = process.env.TEST_URL || 'http://127.0.0.1:4173';
+const appUrl = new URL(baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`);
+const staticPages = process.env.TEST_STATIC_PAGES === '1';
 const executablePath = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 
 function assert(condition, message) {
@@ -37,7 +39,7 @@ function assert(condition, message) {
   const page = await context.newPage();
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
-  await page.goto(`${baseUrl}/?view=parent`, { waitUntil: 'networkidle' });
+  await page.goto(new URL('?view=parent', appUrl).href, { waitUntil: 'networkidle' });
   await page.waitForTimeout(700);
 
   assert(await page.locator('#parentCenterDialog').evaluate(element => element.open), 'Parent Center did not open');
@@ -62,15 +64,18 @@ function assert(condition, message) {
   assert(serviceWorkerReady, 'Service worker did not become ready');
   const offlineCacheReady = await page.evaluate(async () => {
     const keys = await caches.keys();
-    const cache = await caches.open('nunu-talk-v6');
-    return keys.includes('nunu-talk-v6') && Boolean(await cache.match('/index.html'));
+    const cache = await caches.open('nunu-talk-v7');
+    const appShellPath = new URL('index.html', document.baseURI).pathname;
+    return keys.includes('nunu-talk-v7') && Boolean(await cache.match(appShellPath));
   });
   assert(offlineCacheReady, 'Offline core cache was not created');
   assert(await page.locator('.public-footer a[href="privacy.html"]').count() === 1, 'Privacy link is missing');
 
-  const health = await page.request.get(`${baseUrl}/api/health`);
-  assert(health.ok(), 'Health endpoint failed');
-  assert((await health.json()).ok === true, 'Health endpoint returned an invalid payload');
+  if (!staticPages) {
+    const health = await page.request.get(new URL('api/health', appUrl).href);
+    assert(health.ok(), 'Health endpoint failed');
+    assert((await health.json()).ok === true, 'Health endpoint returned an invalid payload');
+  }
   assert(pageErrors.length === 0, `Browser errors: ${pageErrors.join(' | ')}`);
 
   await browser.close();

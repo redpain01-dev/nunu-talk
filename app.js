@@ -237,7 +237,7 @@ function updateAiUi(state='idle'){
 async function loadAiStatus(){
   if(location.protocol==='file:'){updateAiUi();return}
   try{
-    const response=await fetch('/api/ai/status',{headers:{Accept:'application/json'}});
+    const response=await fetch('api/ai/status',{headers:{Accept:'application/json'}});
     if(!response.ok)throw new Error('AI status unavailable');
     const status=await response.json();aiState.available=Boolean(status.available);aiState.model=status.model||'';
   }catch{aiState.available=false}
@@ -245,7 +245,7 @@ async function loadAiStatus(){
 }
 async function requestNubiReply(message,{kind='chat',activity='daily English conversation',goal='',history=aiState.history}={}){
   if(!canUseLiveAi())return null;
-  const response=await fetch('/api/ai/turn',{
+  const response=await fetch('api/ai/turn',{
     method:'POST',
     headers:{'Content-Type':'application/json','X-NUNU-Guardian-Consent':'confirmed'},
     body:JSON.stringify({message,kind,activity,goal,history,level:selectedMode,clientId:aiClientId})
@@ -645,7 +645,7 @@ $('#keepStoryConversation').addEventListener('click',()=>{
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!questView.hidden)closeTutor()});
 renderProfileChips();selectMode(selectedMode);updateStartButton();
 loadAiStatus();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
 
 // Useful preview routes for local review.
 const previewParams=new URLSearchParams(location.search);
